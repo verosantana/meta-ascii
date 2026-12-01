@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse ASCII</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Muse</div>
+    <nav class="cats" aria-label="Models">
+      <button type="button" data-cat="ember" class="is-on">Ember</button>
+      <button type="button" data-cat="spark">Spark</button>
+      <button type="button" data-cat="glimmer">Glimmer</button>
+      <button type="button" data-cat="wonder">Wonder</button>
+    </nav>
+    <button type="button" class="pill" id="exportBtn" disabled>Export SVG</button>
+  </header>
+
+  <main class="work">
+    <section class="stage" id="stage">
+      <canvas id="view"></canvas>
+      <canvas id="overlay"></canvas>
+      <div class="empty" id="empty">
+        <div class="empty-copy">
+          <h1 class="empty-name voice"><span>Muse</span><span id="emptyName">Ember</span></h1>
+          <p class="empty-hint">Drop an image</p>
+          <button type="button" class="pill" id="open">Open image</button>
+        </div>
+      </div>
+      <div class="drop">Drop</div>
+      <p class="note" id="note">Paint what you want to convert</p>
+      <input id="file" type="file" accept="image/*" hidden>
+    </section>
+
+    <aside class="panel">
+      <div>
+        <p class="eyebrow">Muse</p>
+        <h2 class="cat-name voice" id="catName">Ember</h2>
+        <p class="desc" id="catDesc">Blocks, dust and dots</p>
+      </div>
+
+      <div>
+        <canvas id="legend" width="276" height="46"></canvas>
+        <p class="tone">Dark → light</p>
+      </div>
+
+      <section class="block" aria-label="Image">
+        <p class="block-label">Image</p>
+
+        <label class="slider">
+          <span class="slider-top"><span>Density</span><span class="val" id="densityVal">—</span></span>
+          <input id="density" type="range" min="0" max="100" value="58">
+        </label>
+
+        <label class="slider">
+          <span class="slider-top"><span>Presence</span><span class="val" id="presenceVal">58</span></span>
+          <input id="presence" type="range" min="0" max="100" value="58">
+        </label>
+
+        <label class="slider">
+          <span class="slider-top"><span>Scale</span><span class="val" id="scaleVal">86%</span></span>
+          <input id="scale" type="range" min="52" max="100" value="86">
+        </label>
+
+        <label class="slider">
+          <span class="slider-top"><span>Blend</span><span class="val" id="fusionVal">42%</span></span>
+          <input id="fusion" type="range" min="0" max="100" value="42">
+        </label>
+
+        <label class="slider">
+          <span class="slider-top"><span>Contrast</span><span class="val" id="contrastVal">1.15</span></span>
+          <input id="contrast" type="range" min="40" max="220" value="115">
+        </label>
+
+        <label class="slider">
+          <span class="slider-top"><span>Brightness</span><span class="val" id="brightnessVal">0</span></span>
+          <input id="brightness" type="range" min="-40" max="40" value="0">
+        </label>
+
+        <div class="pair">
+          <button type="button" class="toggle" id="invert" aria-pressed="false">Invert tone</button>
+          <button type="button" class="toggle is-on" id="dither" aria-pressed="true">Dither</button>
+        </div>
+
+        <div class="seg" id="fieldSeg" role="group" aria-label="Field">
+          <button type="button" data-field="light" class="is-on">Light</button>
+          <button type="button" data-field="dark">Dark</button>
+        </div>
+
+        <p class="block-label">Ground</p>
+        <div class="swatches" id="grounds">
+          <button type="button" class="swatch swatch-photo is-on" data-ground="photo" aria-label="Photo"></button>
+          <button type="button" class="swatch" data-ground="blue" style="--swatch:#007EF6" aria-label="Blue"></button>
+          <button type="button" class="swatch" data-ground="mist" style="--swatch:#C6D2D8" aria-label="Mist"></button>
+          <button type="button" class="swatch" data-ground="cream" style="--swatch:#F0EADE" aria-label="Cream"></button>
+          <button type="button" class="swatch" data-ground="paper" style="--swatch:#DED8CC" aria-label="Paper"></button>
+          <button type="button" class="swatch" data-ground="ink" style="--swatch:#121212" aria-label="Ink"></button>
+          <button type="button" class="swatch" data-ground="white" style="--swatch:#FCFCFC" aria-label="White"></button>
+        </div>
+
+        <div id="textureControls" hidden>
+          <p class="block-label">Ink</p>
+          <div class="swatches" id="inks">
+            <button type="button" class="swatch is-on" data-ink="white" style="--swatch:#FCFCFC" aria-label="White"></button>
+            <button type="button" class="swatch" data-ink="blue" style="--swatch:#007EF6" aria-label="Blue"></button>
+            <button type="button" class="swatch" data-ink="ink" style="--swatch:#121212" aria-label="Ink"></button>
+            <button type="button" class="swatch" data-ink="cream" style="--swatch:#F0EADE" aria-label="Cream"></button>
+            <button type="button" class="swatch" data-ink="mist" style="--swatch:#C6D2D8" aria-label="Mist"></button>
+          </div>
+          <div class="seg" role="group" aria-label="Texture">
+            <button type="button" data-texture="dots" class="is-on">Dots</button>
+            <button type="button" data-texture="glyphs">Glyphs</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-label="Area">
+        <p class="block-label">Area · <span id="coverage">0%</span></p>
+
+        <div class="triple" role="group" aria-label="Tool">
+          <button type="button" data-tool="paint" class="is-on">Brush</button>
+          <button type="button" data-tool="erase">Erase</button>
+          <button type="button" data-tool="rect">Box</button>
+        </div>
+
+        <label class="slider">
+          <span class="slider-top"><span>Size</span><span class="val" id="brushVal">72</span></span>
+          <input id="brush" type="range" min="8" max="240" value="72">
+        </label>
+
+        <div class="triple">
+          <button type="button" id="fill">All</button>
+          <button type="button" id="clear">Clear</button>
+          <button type="button" id="invertMask">Invert</button>
+        </div>
+      </section>
+
+      <p class="keys">1–4 models · + density · ⌘Z</p>
+    </aside>
+  </main>
+
+  <script src="js/glyphs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
