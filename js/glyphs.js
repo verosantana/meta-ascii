@@ -209,21 +209,12 @@
 
   function paintShapes(pen, w, h, category, level, field, scale, fusion, bare) {
     if (fusion == null) fusion = 0;
-    var ground = field === "dark" ? INK : PAPER;
     var draw = DRAW[category][level];
     var m = Math.min(w, h) * scale;
     var ox = (w - m) / 2;
     var oy = (h - m) / 2;
-    var veil = Math.pow(1 - fusion, 1.55);
     var mark = 1 - fusion * 0.7;
 
-    if (!bare && veil > 0.02) {
-      pen.opacity = veil;
-      pen.fillRect(0, 0, w, Math.max(0, oy), ground);
-      pen.fillRect(0, oy + m, w, Math.max(0, h - (oy + m)), ground);
-      pen.fillRect(0, oy, Math.max(0, ox), m, ground);
-      pen.fillRect(ox + m, oy, Math.max(0, w - (ox + m)), m, ground);
-    }
     if (!draw) return;
     pen.opacity = mark;
     draw(pen, ox, oy, m);
